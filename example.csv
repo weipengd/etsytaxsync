@@ -1,0 +1,3 @@
+month,shop,currency,gross_fees,fee_credits,net_fees,checked
+January,Sample,USD,12,0,12,yes
+February,Sample,USD,15,3,12,yes
