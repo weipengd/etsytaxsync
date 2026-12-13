@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta name="google-site-verification" content="oUODLe-UX09HlRtLhRY1T2UoMhYN3uZlUrZnMu6yjtc" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etsy Statement Fee Calculator | EtsyTaxSync</title><meta name="description" content="Reconcile Etsy statement fees across two months. Subtract fee credits and check the net cost without uploading a CSV."><link rel="canonical" href="https://etsy.formqivo.com/"><meta property="og:title" content="Etsy Statement Fee Calculator | EtsyTaxSync"><meta property="og:description" content="Reconcile Etsy statement fees across two months. Subtract fee credits and check the net cost without uploading a CSV."><meta property="og:url" content="https://etsy.formqivo.com/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "Etsy Statement Fee Calculator | EtsyTaxSync", "description": "Reconcile Etsy statement fees across two months. Subtract fee credits and check the net cost without uploading a CSV.", "url": "https://etsy.formqivo.com/", "inLanguage": "en"}</script><style>:root{--tone:#a63e19}*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#162c2b;font:17px/1.6 system-ui,sans-serif}main,footer,header{width:min(1080px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:22px 0;font-size:15px}header{border-bottom:1px solid #cad3cd}header a:first-child{font-size:19px;text-decoration:none;color:inherit;font-weight:800}a{color:var(--tone);text-underline-offset:4px}b{font-weight:700}.mark{display:inline-block;background:var(--tone);color:white;border-radius:9px;padding:3px 10px;margin-right:8px}h1,h2,h3{line-height:1.1;letter-spacing:-.04em;margin:.45em 0}h1{font-size:clamp(38px,5vw,62px)}h2{font-size:31px}h3{font-size:23px}p,li{max-width:70ch}li{margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:58px 0}.tag,small{display:block;letter-spacing:.1em;font-weight:700;font-size:12px;text-transform:uppercase;color:var(--tone)}form,.box{background:white;border:1px solid #d6ddd6;border-radius:20px;padding:clamp(18px,3vw,32px)}form{box-shadow:0 9px 30px #172b2710}label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:15px}input{font:inherit;font-variant-numeric:tabular-nums;width:38%;padding:9px;border-radius:8px;border:1px solid #99ada7;text-align:right}output{display:block;background:var(--tone);color:white;border-radius:12px;padding:16px;margin:16px 0;line-height:1.4}strong{font-size:32px;display:block}button{font:inherit;background:none;color:var(--tone);border:0;text-decoration:underline;cursor:pointer;padding:0;font-size:14px}.box{margin:24px 0}.box a{font-weight:650}.box p{margin:.7em 0}article{max-width:760px;margin:46px auto}article h2{margin-top:36px}aside{padding:16px 20px;border-left:4px solid var(--tone);background:white}footer{border-top:1px solid #cad3cd;margin-top:45px;font-size:14px}footer p{margin:0} @media(max-width:760px){.grid{grid-template-columns:1fr;gap:20px;padding:34px 0}header{gap:9px}header a:first-child{font-size:17px}label{font-size:14px}}</style></head><body><header><a href="https://etsy.formqivo.com/"><span class="mark">Σ</span>EtsyTaxSync</a><a href="https://etsy.formqivo.com/combine-etsy-statements/">Field guide</a></header><main><div class="grid"><div><span class="tag">Free calculator · No sign-up</span><h1>Check your Etsy fees across two months</h1><p>Enter fees as positive amounts, then enter credits once. If your fees already include credits, leave the last field at zero.</p><a href="https://etsy.formqivo.com/example.csv" download>Download the sample spreadsheet (.csv)</a></div><form><div class="row"><b>Try the example</b><button type="reset">Reset example</button></div><label>Month 1 fees<input type="number" min="0" max="999999999" step="0.01" required value="12"></label><label>Month 2 fees<input type="number" min="0" max="999999999" step="0.01" required value="15"></label><label>Total fee credits<input type="number" min="0" max="999999999" step="0.01" required value="3"></label><output aria-live="polite"></output><div style="font-size:14px">Use one currency. Values stay in this tab.</div></form></div><script>const form=document.querySelector('form'),out=document.querySelector('output'),fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});function calc(a,b,c){const net=a+b-c;return [net<0?'Net credit':'Net fees',fmt(Math.abs(net)/100),fmt(a/100)+' + '+fmt(b/100)+' − '+fmt(c/100)+' = '+fmt(net/100)]}function paint(){const ns=[...form.querySelectorAll('input')];if(ns.some(x=>!x.validity.valid)){out.textContent='Enter nonnegative amounts with up to two decimal places.';return}const [t,v,s]=calc(...ns.map(x=>Math.round(x.valueAsNumber*100)),0);out.innerHTML=t+'<strong>'+v+'</strong>'+s}form.oninput=paint;form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(paint);paint()</script><section class="box"><small>Worked examples</small><h2><a href="https://etsy.formqivo.com/combine-etsy-statements/">How to combine Etsy monthly statement CSVs →</a></h2><p><a href="https://etsy.formqivo.com/etsy-fee-credits/">Why an Etsy fee credit changes your total →</a></p></section><section class="box"><small>Chrome extension</small><h2>EtsyTaxSync</h2><p>EtsyTaxSync processes and combines Etsy statement CSVs locally in Chrome. This calculator uses just three totals. It does not read your files.</p><p><a href="https://chromewebstore.google.com/search/EtsyTaxSync?hl=en">Search for EtsyTaxSync on the Chrome Web Store →</a></p><p><a href="https://etsy.formqivo.com/download-etsy-monthly-statement/">Download your Etsy monthly statement CSV →</a></p></section></main><footer><p>Independent tool. Not affiliated with Etsy.</p><a href="https://etsy.formqivo.com/privacy.html">Extension privacy policy</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta name="google-site-verification" content="oUODLe-UX09HlRtLhRY1T2UoMhYN3uZlUrZnMu6yjtc" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etsy Fee and Profit Calculator | EtsyTaxSync</title><meta name="description" content="Estimate Etsy listing, transaction, payment processing and Offsite Ads fees. See your profit and margin after shipping and product costs."><link rel="canonical" href="https://etsy.formqivo.com/"><meta property="og:title" content="Etsy Fee and Profit Calculator | EtsyTaxSync"><meta property="og:description" content="Estimate Etsy listing, transaction, payment processing and Offsite Ads fees. See your profit and margin after shipping and product costs."><meta property="og:url" content="https://etsy.formqivo.com/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "Etsy Fee and Profit Calculator | EtsyTaxSync", "description": "Estimate Etsy listing, transaction, payment processing and Offsite Ads fees. See your profit and margin after shipping and product costs.", "url": "https://etsy.formqivo.com/", "inLanguage": "en"}</script><link rel="icon" type="image/png" sizes="128x128" href="/icon128.png"><link rel="apple-touch-icon" href="/icon128.png"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/calculator.css"><script defer src="/calculator.js"></script></head><body><header><a href="/"><img src="/icon128.png" width="40" height="40" alt="">EtsyTaxSync</a><a href="/combine-etsy-statements/">Field guide</a></header>
+<main><section class="intro"><h1>Etsy fee &amp; profit calculator</h1>
+<a class="install" href="https://chromewebstore.google.com/detail/etsytaxsync-etsy-fee-stat/icpdeefieoicinldlcgmbanoohplneja">Add EtsyTaxSync to Chrome — Free</a>
+<p>Estimate one sale below, or use the Chrome extension to compare your monthly Etsy statements.</p></section>
+<div class="calc-grid">
+      <div class="card">
+        <h2>Order Details</h2>
+        <div class="field">
+          <label for="itemPrice">Item Sale Price</label>
+          <input id="itemPrice" type="number" min="0" step="0.01" value="35.00" />
+        </div>
+        <div class="field">
+          <label for="shippingCharged">Shipping Charged to Buyer</label>
+          <input id="shippingCharged" type="number" min="0" step="0.01" value="5.00" />
+        </div>
+        <div class="field">
+          <label for="itemCost">Item Cost / Materials</label>
+          <input id="itemCost" type="number" min="0" step="0.01" value="10.00" />
+        </div>
+        <div class="field">
+          <label for="shippingCost">Actual Shipping Label Cost</label>
+          <input id="shippingCost" type="number" min="0" step="0.01" value="4.50" />
+        </div>
+        <div class="field">
+          <label for="processingRegion">Etsy Payments Region</label>
+          <select id="processingRegion">
+            <option value="0.03,0.25">US (3% + $0.25)</option>
+            <option value="0.03,0.25">CA / AU (3% + $0.25)</option>
+            <option value="0.04,0.20">UK (4% + £0.20)</option>
+            <option value="0.04,0.30">Eurozone (4.0% + €0.30)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="offsiteAds">Offsite Ads Fee</label>
+          <select id="offsiteAds">
+            <option value="0">None (0%)</option>
+            <option value="0.15">Attributed order (15%)</option>
+            <option value="0.12">Attributed order (12%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Fee & Profit Breakdown</h2>
+        <div class="stat-row"><span>Total Order Revenue</span><strong id="outRevenue">$0.00</strong></div>
+        <div class="stat-row"><span>Listing fee</span><span id="outListing">-$0.20</span></div>
+        <div class="stat-row"><span>Transaction Fee (6.5% on item + shipping)</span><span id="outTx">$0.00</span></div>
+        <div class="stat-row"><span>Payment Processing Fee</span><span id="outProc">$0.00</span></div>
+        <div class="stat-row"><span>Offsite Ads Fee</span><span id="outAds">$0.00</span></div>
+        <div class="stat-row"><span>Total Etsy Fees</span><strong id="outTotalFees">$0.00</strong></div>
+        <div class="stat-row"><span>Product & Shipping Costs</span><span id="outCosts">$0.00</span></div>
+        <div class="stat-row total" aria-live="polite">
+          <span>Net profit · margin</span>
+          <span id="outNet" class="profit-good">$0.00 (0%)</span>
+        </div>
+
+        <div class="bar-wrap">
+          <div id="barProfit" class="bar-profit"></div>
+          <div id="barCost" class="bar-cost"></div>
+          <div id="barFee" class="bar-fee"></div>
+        </div>
+        <div class="legend">
+          <span>● Net Profit</span>
+          <span>● Item + Label Cost</span>
+          <span>● Etsy Fees</span>
+        </div>
+      </div>
+    </div>
+
+    
+<p class="note">CA / AU uses the Canada and Australia domestic preset. Enter all amounts in the selected region’s currency. Switching regions changes fee presets without converting amounts. The listing fee uses 0.20 as an estimate outside the US. Actual local charges may vary.</p>
+<details><summary>How are fees and profit calculated?</summary><p>For one sold item, add the item price and shipping collected. The transaction fee is 6.5% of that sum. Payment processing uses the regional percentage plus a fixed charge. Select 12% or 15% only when an Offsite Ad led to the order.</p><p>Net profit subtracts fees, item cost and actual shipping from revenue. Margin is profit divided by revenue. Estimates exclude taxes, currency conversion, ad fee caps and additional local fees. Check your <a href="https://www.etsy.com/legal/fees/">Etsy fee schedule</a> for exact charges.</p></details>
+<h2>Monthly statement guides</h2><nav class="guides"><a href="/download-etsy-monthly-statement/">Download an Etsy statement →</a><a href="/combine-etsy-statements/">Combine monthly CSV files →</a><a href="/etsy-fee-credits/">Check fee credits →</a><a href="/example.csv" download>Download sample CSV ↓</a></nav></main><footer><nav aria-label="Policies"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a><a href="/refund.html">Refunds</a></nav>
+<nav aria-label="More tools"><a href="https://formqivo.com/">Formqivo</a><a href="/">Etsy fee calculator</a><a href="https://tablegrab.formqivo.com/">TableGrab</a><a href="https://shopify.formqivo.com/research/">Shopify Inspector</a><a href="https://xml.formqivo.com/">XML Restore</a><a href="https://cuetrail.formqivo.com/">CueTrail</a></nav>Independent tool. Not affiliated with Etsy.</footer></body></html>
