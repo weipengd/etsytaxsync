@@ -12,4 +12,6 @@ Try a $40 item with $5 shipping charged to the customer. Enter your actual posta
 
 The two ad rates are alternatives. The difference between them is $1.35 on this order. Listing and payment processing fees also affect your margin. Actual charges depend on location, taxes and order details. Check [Etsy’s fee policy](https://www.etsy.com/legal/fees/) and your payment account before changing prices.
 
+[Compare Etsy Offsite Ads fees at 12% and 15%, including the US$100 cap](https://etsy.formqivo.com/offsite-ads-fee-calculator/?utm_source=github&utm_medium=referral&utm_campaign=offsite_ads_calculator).
+
 For past sales, [download your monthly statement](https://etsy.formqivo.com/download-etsy-monthly-statement/) and [check fee credits](https://etsy.formqivo.com/etsy-fee-credits/). This repository hosts the independent EtsyTaxSync website.
